@@ -9,6 +9,17 @@ et des tirages aléatoires. Bibliothèque C++20 sans dépendance, composée uniq
 | `dg/core/Grid.hpp` | `Grid<T>`, une grille de valeurs |
 | `dg/core/Rng.hpp` | `Rng`, `hashText`, `hashCell` |
 
+## Dépendances
+
+Aucune : la bibliothèque n'utilise que la bibliothèque standard du C++20.
+
+Les cinq bibliothèques de la famille, chacune dans son dépôt :
+
+```
+dungeon-core ─┬─ dungeon-algo
+              └─ dungeon-map ── dungeon-render ── dungeon-ui
+```
+
 ## Utilisation
 
 ```cmake
@@ -19,8 +30,6 @@ FetchContent_Declare(dungeon_core
 FetchContent_MakeAvailable(dungeon_core)
 target_link_libraries(mon-editeur PRIVATE dg::core)
 ```
-
-Pour utiliser des sources locales à la place : `-DFETCHCONTENT_SOURCE_DIR_DUNGEON_CORE=../Dungeon-Core`, ou `-DDG_LIBS_DIR=..` dans un projet qui inclut `cmake/DungeonLibs.cmake`.
 
 ```cpp
 #include "dg/core/Grid.hpp"
@@ -49,10 +58,34 @@ const int edge = heights.at(-1, 0, 99);     // vérifié : 99, car hors de la gr
 Un élément n'a sa place dans `dungeon-core` que s'il sert à au moins deux bibliothèques et ne
 connaît rien aux donjons.
 
-## Tests
+## Compiler et tester
+
+Prérequis : CMake 3.24 ou plus, Git et un compilateur C++20 (essayé avec GCC 16 sous Linux).
 
 ```sh
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build
 ```
+
+| Option | Effet |
+|---|---|
+| `DG_CORE_TESTS` | compile les tests |
+
+Les tests ne sont compilés que si la bibliothèque est le projet principal, pas quand un autre projet l'inclut.
+
+| Test | Vérifie |
+|---|---|
+| `core-geometry` | points, rectangles, distances, ordre des directions |
+| `core-grid` | accès aux cases, dans la grille et en dehors |
+| `core-rng` | tirages et hachages, comparés à des valeurs figées : ils ne doivent jamais changer |
+
+## Versions
+
+| Version | Changements |
+|---|---|
+| v0.1.0 | Première version, extraite de Dungeon-Generator avec son historique. |
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
