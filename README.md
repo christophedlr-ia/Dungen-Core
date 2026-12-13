@@ -11,12 +11,16 @@ et des tirages aléatoires. Bibliothèque C++20 sans dépendance, composée uniq
 
 ## Utilisation
 
-Depuis le même dépôt :
-
 ```cmake
-add_subdirectory(libs/core)
+include(FetchContent)
+FetchContent_Declare(dungeon_core
+    GIT_REPOSITORY https://github.com/christophedlr-ia/Dungeon-Core.git
+    GIT_TAG v0.1.0)
+FetchContent_MakeAvailable(dungeon_core)
 target_link_libraries(mon-editeur PRIVATE dg::core)
 ```
+
+Pour utiliser des sources locales à la place : `-DFETCHCONTENT_SOURCE_DIR_DUNGEON_CORE=../Dungeon-Core`, ou `-DDG_LIBS_DIR=..` dans un projet qui inclut `cmake/DungeonLibs.cmake`.
 
 ```cpp
 #include "dg/core/Grid.hpp"
@@ -48,7 +52,7 @@ connaît rien aux donjons.
 ## Tests
 
 ```sh
-cmake -S libs/core -B build-core
-cmake --build build-core
-ctest --test-dir build-core
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build
 ```
